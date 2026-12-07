@@ -26,7 +26,7 @@ export default function App() {
               <ArticleCreate />
             </ProtectedRoute>
           }
-        />        <Route path="nouveau" element={<ArticleCreate />} />
+        />
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>

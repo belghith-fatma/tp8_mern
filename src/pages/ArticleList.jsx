@@ -11,7 +11,6 @@ export default function ArticleList() {
     async function fetchArticles() {
       try {
         const res = await api.get('/articles');
-        // L'API TP4 renvoie { total, articles }.
         setArticles(res.data.articles || []);
       } catch (err) {
         setError('Serveur Express injoignable (port 5000).');
@@ -37,7 +36,7 @@ export default function ArticleList() {
             <div>
               <span className="badge">{art.category}</span>
               <h3 style={{ fontSize: '1.2rem', margin: '10px 0 6px' }}>{art.title}</h3>
-              <p style={{ fontSize: '0.85rem', color: '#64748b' }}>Auteur : {art.author?.name || 'Inconnu'}</p>
+              <p style={{ fontSize: '0.85rem', color: '#64748b' }}>Auteur : {art.author?.name || 'Auteur'}</p>
               <p style={{ marginTop: '10px', color: '#334155' }}>{art.content}</p>
             </div>
             <div style={{ marginTop: '16px', paddingTop: '12px', borderTop: '1px solid #f1f5f9' }}>
